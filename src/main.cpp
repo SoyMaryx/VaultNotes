@@ -217,9 +217,16 @@ class $modify(VaultNotesNumbers, SecretNumberLayer) {
                 numbers[i] - numbers[i - 1]
             );
 
-        Notification::create(
-            "Cod3breaker answer ready",
-            NotificationIcon::Success
-        )->show();
+        if (utils::clipboard::write(breakerAnswer)) {
+            Notification::create(
+                "Cod3breaker answer copied",
+                NotificationIcon::Success
+            )->show();
+        } else {
+            Notification::create(
+                "Answer ready. Tap Codes to copy.",
+                NotificationIcon::Warning
+            )->show();
+        }
     }
 };
