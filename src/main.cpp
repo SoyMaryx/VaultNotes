@@ -17,6 +17,9 @@ static void showCodePage(
     std::string name,
     std::vector<std::string> codes
 ) {
+    if (name == "Vault of Secrets" && !breakerAnswer.empty())
+        codes.push_back("Answer: " + breakerAnswer);
+
     auto popup = CodesPopup::create(name, codes);
 
     if (popup) {
@@ -95,7 +98,7 @@ class $modify(VaultNotesLayer2, SecretLayer2) {
             "OCTOCUBE",
             "SEVEN",
             "NUMBER OF STARS",
-            breakerAnswer.empty() ? "COD3BREAKER" : breakerAnswer
+            "COD3BREAKER"
         });
 }
 };
@@ -213,5 +216,10 @@ class $modify(VaultNotesNumbers, SecretNumberLayer) {
             breakerAnswer += std::to_string(
                 numbers[i] - numbers[i - 1]
             );
+
+        Notification::create(
+            "Cod3breaker answer ready",
+            NotificationIcon::Success
+        )->show();
     }
 };

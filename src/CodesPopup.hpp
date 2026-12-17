@@ -33,7 +33,9 @@ class CodesPopup : public Popup {
 
         std::string code = m_codes[index];
 
-        if (code == "Your Name")
+        if (code.starts_with("Answer: "))
+            code.erase(0, 8);
+        else if (code == "Your Name")
             code = GameManager::get()->m_playerName.c_str();
         else if (code == "NUMBER OF STARS")
             code = std::to_string(GameStatsManager::sharedState()->getStat("6"));
