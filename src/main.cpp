@@ -1,3 +1,6 @@
+#include <Geode/ui/Popup.hpp>
+#include <vector>
+#include <string>
 #include <Geode/Geode.hpp>
 #include <Geode/modify/SecretLayer.hpp>
 #include <Geode/modify/SecretLayer2.hpp>
@@ -5,6 +8,37 @@
 #include <Geode/modify/SecretLayer5.hpp>
 
 using namespace geode::prelude;
+static void showCodePage(
+    std::string name,
+    std::vector<std::string> pages,
+    size_t page = 0) {
+    if (pages.empty() || page >= pages.size())
+        return;
+
+    auto title = fmt::format(
+        "{} ({}/{})", name, page + 1, pages.size()
+    );
+
+    auto next = (page + 1) % pages.size();
+    const char* nextLabel = next == 0 ? "First" : "Next";
+
+    auto popup = createQuickPopup(
+        title.c_str(),
+        pages[page].c_str(),
+        "Close",
+        nextLabel,
+        [name, pages, next](auto, bool clickedNext) {
+            if (clickedNext) {
+                Loader::get()->queueInMainThread([name, pages, next] {
+                    showCodePage(name, pages, next);
+                });
+            }
+        }
+    );
+
+    if (popup)
+        popup->setID("codes-popup"_spr);
+}
 
 static void addCodesButton(CCLayer* layer, SEL_MenuHandler callback) {
     auto menu = CCMenu::create();
@@ -36,8 +70,9 @@ class $modify(VaultNotesLayer, SecretLayer) {
     }
 
     void onCodes(CCObject*) {
-        FLAlertLayer::create("The Vault", "FINAL BOSS\nAHEAD\nLENNY\nSPARKY\nSPOOKY\n8-16-30-32-46-84\nNEVERENDING\nBLOCKBITE\nMULE\nGANDALFPOTTER\nROBTOP\nYou Name", "Close")->show();
-    }
+        showCodePage("The Vault", {"FINAL BOSS\nAHEAD\nLENNY\nSPARKY\nSPOOKY\n8-16-30-32-46-84", "NEVERENDING\nBLOCKBITE\nMULE\nGANDALFPOTTER\nROBTOP\nYour Name"
+});
+}
 };
 
 class $modify(VaultNotesLayer2, SecretLayer2) {
@@ -50,8 +85,9 @@ class $modify(VaultNotesLayer2, SecretLayer2) {
     }
 
     void onCodes(CCObject*) {
-        FLAlertLayer::create("Vault of Secrets", "THECHICKENISREADY\nD4SHG30ME7RY\nBRAINPOWER\nTHECHICKENISONFIRE\nGIMMIETHECOLOR\nGLUBFUB\nTHE CHALLENGE\nOCTOCUBE\nSEVEN\nNUMBER OF STARS\nCOD3BREAKER", "Close")->show();
-    }
+        showCodePage("Vault of Secrets", {"THECHICKENISREADY\nD4SHG30ME7RY\nBRAINPOWER\nTHECHICKENISONFIRE\nGIMMIETHECOLOR\nGLUBFUB", "THE CHALLENGE\nOCTOCUBE\nSEVEN\nNUMBER OF STARS\nCOD3BREAKER"
+    });
+}
 };
 
 class $modify(VaultNotesLayer4, SecretLayer4) {
@@ -64,8 +100,9 @@ class $modify(VaultNotesLayer4, SecretLayer4) {
     }
 
     void onCodes(CCObject*) {
-        FLAlertLayer::create("Chamber of Time", "BACKONTRACK\nGIVEMEHELPER\nDARKNESS\nSILENCE\nRIVER\nHUNGER\nVOLCANO", "Close")->show();
-    }
+        showCodePage("Chamber of Time", {"BACKONTRACK\nGIVEMEHELPER\nDARKNESS\nSILENCE\nRIVER\nHUNGER", "VOLCANO"
+});    
+}
 };
 
 class $modify(VaultNotesLayer5, SecretLayer5) {
@@ -78,6 +115,7 @@ class $modify(VaultNotesLayer5, SecretLayer5) {
     }
 
     void onCodes(CCObject*) {
-        FLAlertLayer::create("The Wraith", "ROBTOPISNICE\nSKIBIDI\nCHECKSTEAM\nFIREINTHEHOLE\nWELLMET\nWATERONTHEHILL\nBUSSIN\nTHICKOFIT\nTOUCHGRASS\nBACKONDASH\nKEY\nGEOMETRY\nCITADEL\nRETROSPECTIVE\nSPACEGAUNTLET\nIAMINPAIN\nRUINS\nBACKSTREETBOY\nCHEATCODES\nNOELELECTRA\nGD2025\nDUCKSTEP\nSKYLINEPT2\nBOOGIE\nBUTTONMASHER\nGDAWARDS\nNCSALBUM\nGULLIBLE\nPUTYAHANDSUP\n67\nRANDOMGAUNTLET\nRAVENOUSBEASTS\nBRAINPOWAH47\nKINGSAMGD\nV0RTROX\nGEOMETRYDASH.COM\nDUALITYGAUNTLET\nGDS2MIL\nTIMETHIEF\nSHRIMPLE", "Close")->show();
-    }
+        showCodePage("The Wraith", {"ROBTOPISNICE\nSKIBIDI\nCHECKSTEAM\nFIREINTHEHOLE\nWELLMET\nWATERONTHEHILL", "BUSSIN\nTHICKOFIT\nTOUCHGRASS\nBACKONDASH\nKEY\nGEOMETRY", "CITADEL\nRETROSPECTIVE\nSPACEGAUNTLET\nIAMINPAIN\nRUINS\nBACKSTREETBOY", "CHEATCODES\nNOELELECTRA\nGD2025\nDUCKSTEP\nSKYLINEPT2\nBOOGIE", "BUTTONMASHER\nGDAWARDS\nNCSALBUM\nGULLIBLE\nPUTYAHANDSUP\n67", "RANDOMGAUNTLET\nRAVENOUSBEASTS\nBRAINPOWAH47\nKINGSAMGD\nV0RTROX\nGEOMETRYDASH.COM", "DUALITYGAUNTLET\nGDS2MIL\nTIMETHIEF\nSHRIMPLE"
+    });
+}
 };
