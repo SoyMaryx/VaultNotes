@@ -7,8 +7,10 @@
     "name": "VaultNotes",
     "version": "v1.0.0",
     "developer": "SoyMaryx",
-    "description": "A small utility for the secret vaults.",
-    "tags": ["utility"],
+    "description": "Browse vault codes and solve Cod3breaker.",
+    "tags": [
+        "utility"
+    ],
     "links": {
         "source": "https://github.com/SoyMaryx/VaultNotes"
     }
