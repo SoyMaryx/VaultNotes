@@ -1,3 +1,4 @@
+#include "CodesPopup.hpp"
 #include <Geode/ui/Popup.hpp>
 #include <vector>
 #include <string>
@@ -10,48 +11,16 @@
 using namespace geode::prelude;
 static void showCodePage(
     std::string name,
-    std::vector<std::string> codes,
-    size_t page = 0
+    std::vector<std::string> codes
 ) {
-    const size_t pageSize = 6;
-    size_t pageCount = (codes.size() + pageSize - 1) / pageSize;
+    auto popup = CodesPopup::create(name, codes);
 
-    if (page >= pageCount)
-        return;
-
-    size_t start = page * pageSize;
-    std::string text;
-
-    for (size_t i = start; i < codes.size() && i < start + pageSize; ++i) {
-        if (!text.empty())
-            text += "\n";
-
-        text += codes[i];
-    }
-
-    auto title = fmt::format(
-        "{} ({}/{})", name, page + 1, pageCount
-    );
-
-    size_t next = (page + 1) % pageCount;
-
-    auto popup = createQuickPopup(
-        title.c_str(),
-        text.c_str(),
-        "Close",
-        next == 0 ? "First" : "Next",
-        [name, codes, next](auto, bool clickedNext) {
-            if (clickedNext) {
-                Loader::get()->queueInMainThread([name, codes, next] {
-                    showCodePage(name, codes, next);
-                });
-            }
-        }
-    );
-
-    if (popup)
+    if (popup) {
         popup->setID("codes-popup"_spr);
+        popup->show();
+    }
 }
+
 static void addCodesButton(CCLayer* layer, SEL_MenuHandler callback) {
     auto menu = CCMenu::create();
     menu->setID("codes-menu"_spr);
