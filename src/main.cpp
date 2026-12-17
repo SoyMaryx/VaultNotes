@@ -36,7 +36,7 @@ class $modify(VaultNotesLayer, SecretLayer) {
     }
 
     void onCodes(CCObject*) {
-        FLAlertLayer::create("The Vault", "Vault codes", "Close")->show();
+        FLAlertLayer::create("The Vault", "FINAL BOSS\nAHEAD\nLENNY\nSPARKY\nSPOOKY\n8-16-30-32-46-84\nNEVERENDING\nBLOCKBITE\nMULE\nGANDALFPOTTER\nROBTOP\nYou Name", "Close")->show();
     }
 };
 
@@ -50,7 +50,7 @@ class $modify(VaultNotesLayer2, SecretLayer2) {
     }
 
     void onCodes(CCObject*) {
-        FLAlertLayer::create("Vault of Secrets", "Vault codes", "Close")->show();
+        FLAlertLayer::create("Vault of Secrets", "THECHICKENISREADY\nD4SHG30ME7RY\nBRAINPOWER\nTHECHICKENISONFIRE\nGIMMIETHECOLOR\nGLUBFUB\nTHE CHALLENGE\nOCTOCUBE\nSEVEN\nNUMBER OF STARS\nCOD3BREAKER", "Close")->show();
     }
 };
 
@@ -64,7 +64,7 @@ class $modify(VaultNotesLayer4, SecretLayer4) {
     }
 
     void onCodes(CCObject*) {
-        FLAlertLayer::create("Chamber of Time", "Vault codes", "Close")->show();
+        FLAlertLayer::create("Chamber of Time", "BACKONTRACK\nGIVEMEHELPER\nDARKNESS\nSILENCE\nRIVER\nHUNGER\nVOLCANO", "Close")->show();
     }
 };
 
@@ -78,6 +78,6 @@ class $modify(VaultNotesLayer5, SecretLayer5) {
     }
 
     void onCodes(CCObject*) {
-        FLAlertLayer::create("The Wraith", "Vault codes", "Close")->show();
+        FLAlertLayer::create("The Wraith", "ROBTOPISNICE\nSKIBIDI\nCHECKSTEAM\nFIREINTHEHOLE\nWELLMET\nWATERONTHEHILL\nBUSSIN\nTHICKOFIT\nTOUCHGRASS\nBACKONDASH\nKEY\nGEOMETRY\nCITADEL\nRETROSPECTIVE\nSPACEGAUNTLET\nIAMINPAIN\nRUINS\nBACKSTREETBOY\nCHEATCODES\nNOELELECTRA\nGD2025\nDUCKSTEP\nSKYLINEPT2\nBOOGIE\nBUTTONMASHER\nGDAWARDS\nNCSALBUM\nGULLIBLE\nPUTYAHANDSUP\n67\nRANDOMGAUNTLET\nRAVENOUSBEASTS\nBRAINPOWAH47\nKINGSAMGD\nV0RTROX\nGEOMETRYDASH.COM\nDUALITYGAUNTLET\nGDS2MIL\nTIMETHIEF\nSHRIMPLE", "Close")->show();
     }
 };
