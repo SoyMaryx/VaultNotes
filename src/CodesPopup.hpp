@@ -1,6 +1,8 @@
 #pragma once
 
 #include <Geode/Geode.hpp>
+#include <Geode/binding/GameManager.hpp>
+#include <Geode/binding/GameStatsManager.hpp>
 #include <Geode/ui/Popup.hpp>
 #include <Geode/ui/Notification.hpp>
 #include <Geode/utils/general.hpp>
@@ -29,7 +31,21 @@ class CodesPopup : public Popup {
         if (index >= m_codes.size())
             return;
 
-        if (utils::clipboard::write(m_codes[index])) {
+        std::string code = m_codes[index];
+
+        if (code == "Your Name")
+            code = GameManager::get()->m_playerName.c_str();
+        else if (code == "NUMBER OF STARS")
+            code = std::to_string(GameStatsManager::sharedState()->getStat("6"));
+
+        if (code.empty()) {
+            Notification::create(
+                "Code unavailable", NotificationIcon::Warning
+            )->show();
+            return;
+        }
+
+        if (utils::clipboard::write(code)) {
             Notification::create(
                 "Code copied", NotificationIcon::Success
             )->show();

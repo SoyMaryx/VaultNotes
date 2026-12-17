@@ -57,7 +57,7 @@ class $modify(VaultNotesLayer, SecretLayer) {
             "LENNY",
             "SPARKY",
             "SPOOKY",
-            "8-16-30-32-46-84",
+            "8", "16", "30", "32", "46", "84",
             "NEVERENDING",
             "BLOCKBITE",
             "MULE",
