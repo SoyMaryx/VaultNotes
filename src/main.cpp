@@ -1,3 +1,5 @@
+#include <Geode/modify/SecretNumberLayer.hpp>
+#include <algorithm>
 #include "CodesPopup.hpp"
 #include <Geode/ui/Popup.hpp>
 #include <vector>
@@ -9,6 +11,8 @@
 #include <Geode/modify/SecretLayer5.hpp>
 
 using namespace geode::prelude;
+
+static std::string breakerAnswer;
 static void showCodePage(
     std::string name,
     std::vector<std::string> codes
@@ -73,6 +77,8 @@ class $modify(VaultNotesLayer2, SecretLayer2) {
         if (!SecretLayer2::init())
             return false;
 
+        breakerAnswer.clear();
+
         addCodesButton(this, menu_selector(VaultNotesLayer2::onCodes));
         return true;
     }
@@ -89,7 +95,7 @@ class $modify(VaultNotesLayer2, SecretLayer2) {
             "OCTOCUBE",
             "SEVEN",
             "NUMBER OF STARS",
-            "COD3BREAKER"
+            breakerAnswer.empty() ? "COD3BREAKER" : breakerAnswer
         });
 }
 };
@@ -169,4 +175,43 @@ class $modify(VaultNotesLayer5, SecretLayer5) {
             "SHRIMPLE"
         });
 }
+};
+
+
+class $modify(VaultNotesNumbers, SecretNumberLayer) {
+    void playNumberEffect(int secretNumber) {
+        SecretNumberLayer::playNumberEffect(secretNumber);
+
+        breakerAnswer.clear();
+        std::vector<int> numbers;
+
+        if (!getChildrenCount())
+            return;
+
+        for (auto child : CCArrayExt<CCNode*>(getChildren())) {
+            auto label = typeinfo_cast<CCLabelBMFont*>(child);
+
+            if (!label)
+                continue;
+
+            auto value = numFromString<int>(label->getString());
+
+            if (value.isOk())
+                numbers.push_back(value.unwrap());
+        }
+
+        std::sort(numbers.begin(), numbers.end());
+        numbers.erase(
+            std::unique(numbers.begin(), numbers.end()),
+            numbers.end()
+        );
+
+        if (numbers.size() != 6)
+            return;
+
+        for (size_t i = 1; i < numbers.size(); ++i)
+            breakerAnswer += std::to_string(
+                numbers[i] - numbers[i - 1]
+            );
+    }
 };
