@@ -1,0 +1,15 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "android": "2.2091"
+    },
+    "id": "soymaryx.vaultnotes",
+    "name": "VaultNotes",
+    "version": "v1.0.0",
+    "developer": "SoyMaryx",
+    "description": "A small utility for the secret vaults.",
+    "tags": ["utility"],
+    "links": {
+        "source": "https://github.com/SoyMaryx/VaultNotes"
+    }
+}
