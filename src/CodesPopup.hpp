@@ -41,17 +41,13 @@ class CodesPopup : public Popup {
     }
 
     void onPrevious(CCObject*) {
-        if (m_page > 0) {
-            --m_page;
-            refresh();
-        }
+        m_page = (m_page + pageCount() - 1) % pageCount();
+        refresh();
     }
 
     void onNext(CCObject*) {
-        if (m_page + 1 < pageCount()) {
-            ++m_page;
-            refresh();
-        }
+        m_page = (m_page + 1) % pageCount();
+        refresh();
     }
 
     void refresh() {
@@ -120,7 +116,9 @@ class CodesPopup : public Popup {
         );
 
         previous->setScale(0.65f);
+        previous->m_baseScale = 0.65f;
         next->setScale(0.65f);
+        next->m_baseScale = 0.65f;
 
         previous->setPosition({45.f, 18.f});
         next->setPosition({255.f, 18.f});
