@@ -10,27 +10,40 @@
 using namespace geode::prelude;
 static void showCodePage(
     std::string name,
-    std::vector<std::string> pages,
-    size_t page = 0) {
-    if (pages.empty() || page >= pages.size())
+    std::vector<std::string> codes,
+    size_t page = 0
+) {
+    const size_t pageSize = 6;
+    size_t pageCount = (codes.size() + pageSize - 1) / pageSize;
+
+    if (page >= pageCount)
         return;
 
+    size_t start = page * pageSize;
+    std::string text;
+
+    for (size_t i = start; i < codes.size() && i < start + pageSize; ++i) {
+        if (!text.empty())
+            text += "\n";
+
+        text += codes[i];
+    }
+
     auto title = fmt::format(
-        "{} ({}/{})", name, page + 1, pages.size()
+        "{} ({}/{})", name, page + 1, pageCount
     );
 
-    auto next = (page + 1) % pages.size();
-    const char* nextLabel = next == 0 ? "First" : "Next";
+    size_t next = (page + 1) % pageCount;
 
     auto popup = createQuickPopup(
         title.c_str(),
-        pages[page].c_str(),
+        text.c_str(),
         "Close",
-        nextLabel,
-        [name, pages, next](auto, bool clickedNext) {
+        next == 0 ? "First" : "Next",
+        [name, codes, next](auto, bool clickedNext) {
             if (clickedNext) {
-                Loader::get()->queueInMainThread([name, pages, next] {
-                    showCodePage(name, pages, next);
+                Loader::get()->queueInMainThread([name, codes, next] {
+                    showCodePage(name, codes, next);
                 });
             }
         }
@@ -39,7 +52,6 @@ static void showCodePage(
     if (popup)
         popup->setID("codes-popup"_spr);
 }
-
 static void addCodesButton(CCLayer* layer, SEL_MenuHandler callback) {
     auto menu = CCMenu::create();
     menu->setID("codes-menu"_spr);
@@ -70,8 +82,20 @@ class $modify(VaultNotesLayer, SecretLayer) {
     }
 
     void onCodes(CCObject*) {
-        showCodePage("The Vault", {"FINAL BOSS\nAHEAD\nLENNY\nSPARKY\nSPOOKY\n8-16-30-32-46-84", "NEVERENDING\nBLOCKBITE\nMULE\nGANDALFPOTTER\nROBTOP\nYour Name"
-});
+        showCodePage("The Vault", {
+            "FINAL BOSS",
+            "AHEAD",
+            "LENNY",
+            "SPARKY",
+            "SPOOKY",
+            "8-16-30-32-46-84",
+            "NEVERENDING",
+            "BLOCKBITE",
+            "MULE",
+            "GANDALFPOTTER",
+            "ROBTOP",
+            "Your Name"
+        });
 }
 };
 
@@ -85,8 +109,19 @@ class $modify(VaultNotesLayer2, SecretLayer2) {
     }
 
     void onCodes(CCObject*) {
-        showCodePage("Vault of Secrets", {"THECHICKENISREADY\nD4SHG30ME7RY\nBRAINPOWER\nTHECHICKENISONFIRE\nGIMMIETHECOLOR\nGLUBFUB", "THE CHALLENGE\nOCTOCUBE\nSEVEN\nNUMBER OF STARS\nCOD3BREAKER"
-    });
+        showCodePage("Vault of Secrets", {
+            "THECHICKENISREADY",
+            "D4SHG30ME7RY",
+            "BRAINPOWER",
+            "THECHICKENISONFIRE",
+            "GIMMIETHECOLOR",
+            "GLUBFUB",
+            "THE CHALLENGE",
+            "OCTOCUBE",
+            "SEVEN",
+            "NUMBER OF STARS",
+            "COD3BREAKER"
+        });
 }
 };
 
@@ -100,8 +135,15 @@ class $modify(VaultNotesLayer4, SecretLayer4) {
     }
 
     void onCodes(CCObject*) {
-        showCodePage("Chamber of Time", {"BACKONTRACK\nGIVEMEHELPER\nDARKNESS\nSILENCE\nRIVER\nHUNGER", "VOLCANO"
-});    
+        showCodePage("Chamber of Time", {
+            "BACKONTRACK",
+            "GIVEMEHELPER",
+            "DARKNESS",
+            "SILENCE",
+            "RIVER",
+            "HUNGER",
+            "VOLCANO"
+        });    
 }
 };
 
@@ -115,7 +157,47 @@ class $modify(VaultNotesLayer5, SecretLayer5) {
     }
 
     void onCodes(CCObject*) {
-        showCodePage("The Wraith", {"ROBTOPISNICE\nSKIBIDI\nCHECKSTEAM\nFIREINTHEHOLE\nWELLMET\nWATERONTHEHILL", "BUSSIN\nTHICKOFIT\nTOUCHGRASS\nBACKONDASH\nKEY\nGEOMETRY", "CITADEL\nRETROSPECTIVE\nSPACEGAUNTLET\nIAMINPAIN\nRUINS\nBACKSTREETBOY", "CHEATCODES\nNOELELECTRA\nGD2025\nDUCKSTEP\nSKYLINEPT2\nBOOGIE", "BUTTONMASHER\nGDAWARDS\nNCSALBUM\nGULLIBLE\nPUTYAHANDSUP\n67", "RANDOMGAUNTLET\nRAVENOUSBEASTS\nBRAINPOWAH47\nKINGSAMGD\nV0RTROX\nGEOMETRYDASH.COM", "DUALITYGAUNTLET\nGDS2MIL\nTIMETHIEF\nSHRIMPLE"
-    });
+        showCodePage("The Wraith", {
+            "ROBTOPISNICE",
+            "SKIBIDI",
+            "CHECKSTEAM",
+            "FIREINTHEHOLE",
+            "WELLMET",
+            "WATERONTHEHILL",
+            "BUSSIN",
+            "THICKOFIT",
+            "TOUCHGRASS",
+            "BACKONDASH",
+            "KEY",
+            "GEOMETRY",
+            "CITADEL",
+            "RETROSPECTIVE",
+            "SPACEGAUNTLET",
+            "IAMINPAIN",
+            "RUINS",
+            "BACKSTREETBOY",
+            "CHEATCODES",
+            "NOELELECTRA",
+            "GD2025",
+            "DUCKSTEP",
+            "SKYLINEPT2",
+            "BOOGIE",
+            "BUTTONMASHER",
+            "GDAWARDS",
+            "NCSALBUM",
+            "GULLIBLE",
+            "PUTYAHANDSUP",
+            "67",
+            "RANDOMGAUNTLET",
+            "RAVENOUSBEASTS",
+            "BRAINPOWAH47",
+            "KINGSAMGD",
+            "V0RTROX",
+            "GEOMETRYDASH.COM",
+            "DUALITYGAUNTLET",
+            "GDS2MIL",
+            "TIMETHIEF",
+            "SHRIMPLE"
+        });
 }
 };
